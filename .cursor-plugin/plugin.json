@@ -1,0 +1,32 @@
+{
+  "name": "rstack",
+  "displayName": "RStack",
+  "version": "1.0.0",
+  "description": "Short-code rule (ponytail) plus CI regression testing, feature production readiness, and dead-code cleanup skills for any stack.",
+  "author": {
+    "name": "Rohan",
+    "email": "rohan@example.com"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USER/rstack",
+  "repository": "https://github.com/YOUR_GITHUB_USER/rstack",
+  "license": "MIT",
+  "keywords": [
+    "rstack",
+    "ponytail",
+    "ci",
+    "regression-tests",
+    "production-readiness",
+    "dead-code",
+    "testing"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "quality",
+    "shipping",
+    "cleanup",
+    "short-code"
+  ],
+  "rules": "./rules/",
+  "skills": "./skills/",
+  "commands": "./commands/"
+}

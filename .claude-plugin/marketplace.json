@@ -1,0 +1,12 @@
+{
+  "name": "rstack-marketplace",
+  "description": "RStack — ponytail rule and dev quality skills",
+  "plugins": [
+    {
+      "name": "rstack",
+      "description": "Short-code rule (ponytail) plus CI regression testing, feature production readiness, and dead-code cleanup skills.",
+      "version": "1.0.0",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+---
+description: >-
+  [Feature name] — flow, related files, business logic, and formulas.
+  Reference when modifying or debugging this feature.
+globs: "[comma-separated glob patterns for feature files, e.g. app/services/feature/**,src/features/feature/**]"
+alwaysApply: false
+---
+
+# [Feature Name]
+
+**Summary:** [One sentence — what the feature does and for whom]
+
+**Last updated:** [YYYY-MM-DD]
+
+---
+
+## User / system flow
+
+High-level sequence from trigger to outcome.
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant API
+    participant Service
+    participant DB
+    User->>API: [action]
+    API->>Service: [method]
+    Service->>DB: [query]
+    DB-->>Service: [result]
+    Service-->>API: [response]
+    API-->>User: [outcome]
+```
+
+### Step-by-step
+
+1. **[Step name]** — [What happens; entry point file/function]
+2. **[Step name]** — [Validation, auth, branching]
+3. **[Step name]** — [Persistence or external call]
+4. **[Step name]** — [Response / side effects]
+
+### Error paths
+
+| Condition | HTTP / behavior | Handler |
+|-----------|-----------------|---------|
+| Invalid input | 400 | `[file:function]` |
+| Unauthorized | 401 / 403 | `[file:function]` |
+| Not found | 404 | `[file:function]` |
+| External failure | 502 / retry | `[file:function]` |
+
+---
+
+## Related files
+
+Organize by layer. Link paths relative to repo root.
+
+### Backend
+
+| Role | Path |
+|------|------|
+| API route / endpoint | `[path]` |
+| Service / business logic | `[path]` |
+| Model / schema | `[path]` |
+| Migration | `[path]` |
+| Tests | `[path]` |
+
+### Frontend
+
+| Role | Path |
+|------|------|
+| Page / route | `[path]` |
+| Components | `[path]` |
+| Hooks / state | `[path]` |
+| API client | `[path]` |
+| Types | `[path]` |
+
+### Config & docs
+
+| Role | Path |
+|------|------|
+| Env vars | `ENVIRONMENT_VARIABLES.md` → [Feature Name] section |
+| DB tables | `DATABASE_TABLES.md` → [Feature Name] section |
+| Production checklist | `PRODUCTION_CHECKLIST.md` |
+
+---
+
+## Business logic & formulas
+
+Document non-obvious rules, calculations, and state transitions.
+
+### [Logic area 1 — e.g. Score calculation]
+
+**Purpose:** [Why this exists]
+
+**Formula / rule:**
+
+```
+result = (weight_a * metric_a) + (weight_b * metric_b)
+```
+
+Or in prose: [Explain thresholds, rounding, edge cases]
+
+**Implementation:** `[file:function]` — lines [approx range if helpful]
+
+**Edge cases:**
+
+- [Empty input → default X]
+- [Division by zero → Y]
+
+### [Logic area 2 — e.g. Status machine]
+
+| From status | To status | Trigger | Side effects |
+|-------------|-----------|---------|--------------|
+| `pending` | `active` | Payment confirmed | Send email |
+| `active` | `archived` | User deletes | Soft-delete row |
+
+**Implementation:** `[file:function]`
+
+---
+
+## External dependencies
+
+| Service | Purpose | Config | Failure handling |
+|---------|---------|--------|------------------|
+| [Stripe / S3 / etc.] | [why] | `ENV_VAR` | [retry / fail fast] |
+
+---
+
+## Testing notes
+
+- **Unit:** [what to mock, key cases]
+- **Integration:** [DB fixtures, auth setup]
+- **Manual QA:** [happy path + one failure path]
+
+---
+
+## Change log (feature doc)
+
+| Date | Change | Author / PR |
+|------|--------|-------------|
+| [YYYY-MM-DD] | Initial feature doc | [PR #] |
