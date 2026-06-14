@@ -4,11 +4,11 @@
   "version": "1.0.0",
   "description": "Short-code rule (ponytail) plus CI regression testing, feature production readiness, and dead-code cleanup skills for any stack.",
   "author": {
-    "name": "Rohan",
-    "email": "rohan@example.com"
+    "name": "Rohan Patil",
+    "email": "rohanrvpatil2@gmail.com"
   },
-  "homepage": "https://github.com/YOUR_GITHUB_USER/rstack",
-  "repository": "https://github.com/YOUR_GITHUB_USER/rstack",
+  "homepage": "https://github.com/rohanrvpatil/rstack",
+  "repository": "https://github.com/rohanrvpatil/rstack",
   "license": "MIT",
   "keywords": [
     "rstack",

@@ -1,125 +1,47 @@
 # RStack
 
-Cursor plugin: **ponytail** (short-code rule) plus three dev-quality skills for any stack.
+Cursor plugin: **ponytail** rule plus three dev-quality skills for any stack.
 
-## Components
-
-### Rules
-
-| Rule | Description |
-|:-----|:------------|
-| `ponytail` | Lazy senior dev mode — minimum code, YAGNI, stdlib first (`alwaysApply: true`) |
-
-### Skills
-
-| Skill | Description |
-|:------|:------------|
-| `ai-regression-test-ci` | Bootstrap unit/integration/smoke/Playwright tests and CI gates before deploy |
-| `feature-production-readiness` | Post-feature validation, CI wiring, docs, and manual deploy checklist |
-| `dead-code-cleanup` | Safely remove unused code, exports, orphans, and empty directories |
-
-### Commands
-
-| Command | Skill |
-|:--------|:------|
-| `/ai-regression-test-ci` | `ai-regression-test-ci` |
-| `/feature-production-readiness` | `feature-production-readiness` |
-| `/dead-code-cleanup` | `dead-code-cleanup` |
-
-## Install (Cursor marketplace)
-
-After publishing:
+## Setup
 
 ```text
 /add-plugin rstack
 ```
 
-Or search **RStack** in the Cursor plugin marketplace.
+## Plugin entities
 
-## Install (local / GitHub — before marketplace publish)
+### ponytail
 
-### 1. Push repo to GitHub
+**Name:** ponytail  
+**Type:** .mdc  
+**Purpose:** Lazy senior dev mode — pick the simplest solution that works. Enforces YAGNI, stdlib-first, no unrequested abstractions, deletion over addition, and minimal code with intentional `ponytail:` comments where shortcuts have known ceilings.  
+**When to use?:** Always active (`alwaysApply: true`). Applies to every agent session after the plugin is installed.
 
-```bash
-cd D:\Rohan\Coding\Projects\rstack
-git init
-git add .
-git commit -m "feat: initial rstack plugin"
-git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USER/rstack.git
-git push -u origin main
-```
+### ai-regression-test-ci
 
-### 2. Register marketplace in Cursor Agent chat
+**Name:** ai-regression-test-ci  
+**Type:** skill  
+**Purpose:** Bootstraps regression test coverage (unit, integration, smoke, Playwright E2E) and a CI gate that runs before deploy. Installs missing test tooling and maps tests to 20 AI-regression categories.  
+**When to use?:** When AI changes break other features, when adding test CI, setting up pytest/playwright, bootstrapping test coverage, or preventing regressions on login and critical flows. Invoke with `/ai-regression-test-ci`.
 
-```text
-/plugin marketplace add YOUR_GITHUB_USER/rstack
-```
+### feature-production-readiness
 
-### 3. Install plugin
+**Name:** feature-production-readiness  
+**Type:** skill  
+**Purpose:** Validates a newly built feature locally, fixes production gaps, wires CI (lint, typecheck, tests on every push), writes feature documentation, and outputs a manual deploy checklist.  
+**When to use?:** After a feature is built, before merge or deploy, or when you need to make a feature production-ready, add CI tests, document a feature, or prepare a ship checklist. Invoke with `/feature-production-readiness`.
 
-```text
-/add-plugin rstack
-```
+### dead-code-cleanup
 
-Or:
+**Name:** dead-code-cleanup  
+**Type:** skill  
+**Purpose:** Safely removes dead code, unused exports, orphaned files, unused features, and empty directories without breaking functionality. Works on frontend, backend, or monorepos in any language.  
+**When to use?:** When you want to clean up dead code, remove unused files, delete orphaned modules, prune empty folders, or reduce codebase bloat. Invoke with `/dead-code-cleanup`.
 
-```text
-/plugin install rstack@rstack-marketplace
-```
+## Acknowledgements
 
-## Publish to Cursor plugin marketplace
+This project includes work based on Ponytail by Dietrich Gebert.
 
-### Prerequisites
+- Source: [https://github.com/DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
+- License: MIT
 
-1. Public GitHub repo: `https://github.com/YOUR_GITHUB_USER/rstack`
-2. Valid `.cursor-plugin/plugin.json` at repo root (included)
-3. `README.md` and `LICENSE` (included)
-4. Cursor account with plugin publishing access
-
-### Steps
-
-1. **Update metadata** in `.cursor-plugin/plugin.json`:
-   - Replace `YOUR_GITHUB_USER` in `homepage` and `repository`
-   - Set your real `author.email`
-
-2. **Tag a release** (marketplaces often pin versions from tags):
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-3. **Submit to Cursor marketplace** (pick the path that matches your Cursor version):
-
-   - **In Cursor:** Settings → Plugins → **Publish plugin** (or **Submit to marketplace**)
-   - **Or:** Open [https://cursor.com/plugins](https://cursor.com/plugins) and follow **Submit your plugin**
-   - **Or:** Contact Cursor at `plugins@cursor.com` with:
-     - Plugin name: `rstack`
-     - GitHub repo URL
-     - Short description and category (`developer-tools`)
-
-4. **Wait for review.** Once approved, users install with:
-
-```text
-/add-plugin rstack
-```
-
-### After approval — update versions
-
-1. Bump `version` in `.cursor-plugin/plugin.json` and `.claude-plugin/marketplace.json`
-2. Commit, tag (`v1.0.1`), push tag
-3. Marketplace usually picks up the new tag automatically; re-submit if required
-
-## Local test without publishing
-
-From any project, after step 2–3 in **Install (local)** above, verify:
-
-- **Rules:** ponytail appears under plugin rules
-- **Skills:** `/ai-regression-test-ci`, `/feature-production-readiness`, `/dead-code-cleanup` in the `/` menu
-
-Reload Cursor (`Ctrl+Shift+P` → **Developer: Reload Window**) if skills do not appear immediately.
-
-## License
-
-MIT
